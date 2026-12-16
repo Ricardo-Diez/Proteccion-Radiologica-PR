@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detectores de ionización gaseosa: práctica del bloque</title>
+<meta name="claude:search" content="Práctica interactiva para alumnos de protección radiológica sobre detectores de ionización gaseosa. Incluye preguntas de predicción, una calculadora de carga en el condensador, una simulación de la curva tensión-señal con sus seis regiones, un ejercicio de caza de errores y un ticket de salida. Parecida a un cuaderno de laboratorio digital.">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231e;--mute:#566a62;--line:#cfdad4;--acc:#0b7a68;--accbg:#d9efe9;--bad:#b3341f;--badbg:#f8e1dc;--ok:#1d6b3a;--okbg:#dcf0e2;--alfa:#c2580a;--beta:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#9bb2a9;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--alfa:#ff9d52;--beta:#6fb0ff}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#9bb2a9;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--alfa:#ff9d52;--beta:#6fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font:700 1.5rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--accbg);display:none}
+.fb.show{display:block}
+label{display:block;margin:10px 0 2px;font-weight:700}
+input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.res div{background:var(--accbg);padding:10px;border-radius:8px}
+.res b{display:block;font-size:1.25rem}
+.reg{border-left:6px solid var(--acc);padding-left:10px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.85rem;margin:2px 4px 2px 0;background:var(--accbg)}
+.tag.no{background:var(--badbg)}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:8px}.row button{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px;border-radius:8px;font:inherit;cursor:pointer}
+.score{font-weight:700;font-size:1.1rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Detectores de ionización gaseosa</h1>
+<p class="sub">Práctica del bloque. Haz las pestañas en orden: primero predice, luego explora y al final comprueba lo que has aprendido.</p>
+<nav role="tablist" id="nav"></nav>
+
+<section id="t0"><div id="predice"></div></section>
+
+<section id="t1">
+<div class="card"><h2>El detector es un condensador</h2>
+<p>Imagina el detector como un depósito lleno de carga (Q = C · ΔV). Cada par que crea la radiación le quita una gota (Q’ = Q − n · e). Mueve el deslizador y mira cuánto se vacía.</p>
+<label for="n">Pares ion-electrón creados: <span id="nv"></span></label><input id="n" type="range" min="3" max="10" step="0.1" value="6">
+<div style="height:34px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--accbg);display:flex;margin:12px 0 4px"><div id="gone" style="background:var(--bad);min-width:3px;height:100%"></div></div>
+<p style="margin:0;color:var(--mute);font-size:.9rem">Toda la barra es la carga almacenada. Lo rojo es lo que se pierde (se dibuja con un mínimo para que puedas verlo).</p>
+<div class="res" aria-live="polite">
+<div>Carga almacenada<b id="q"></b></div><div>Caída de tensión<b id="dv"></b></div>
+<div>Pérdida relativa<b id="rel"></b></div><div>Si fuera una piscina de 50 000 L, se irían<b id="pool"></b></div></div>
+<p id="cc" class="fb show"></p>
+<details style="margin-top:10px"><summary>Cambiar la capacidad y la tensión del detector</summary>
+<label for="c">Capacidad C (pF)</label><input id="c" type="number" value="10" min="1">
+<label for="v">Tensión ΔV (V)</label><input id="v" type="number" value="500" min="1"></details></div>
+<div class="card"><h2>Para pensar</h2><p>Incluso con miles de millones de pares la barra casi no se mueve. ¿Qué necesita el sistema para medir un cambio tan pequeño? Piénsalo y luego comprueba tu respuesta.</p>
+<button class="btn" id="sol2">Ver respuesta</button><p id="sr2" class="fb"></p></div>
+</section>
+
+<section id="t2">
+<div class="card"><h2>Mueve la tensión</h2>
+<input id="sl" type="range" min="0" max="100" value="30" aria-label="Tensión de polarización">
+<svg viewBox="0 0 320 190" id="gr" role="img" aria-label="Curva de altura de pulso frente a tensión"></svg>
+<p style="margin:4px 0;color:var(--mute);font-size:.9rem"><span style="color:var(--alfa)">■</span> alfa &nbsp; <span style="color:var(--beta)">■</span> beta &nbsp; (altura de pulso en escala logarítmica)</p></div>
+<div class="card reg" id="info" aria-live="polite"></div>
+<div class="card"><h2>Reto</h2><p>Encuentra las <b>tres zonas de trabajo</b>. Las otras tres no se usan para medir: ¿por qué? Cuando las tengas, abre las pistas.</p>
+<button class="btn" id="pista">Ver pistas</button><p id="pt" class="fb"></p></div>
+</section>
+
+<section id="t3"><div id="err"></div></section>
+<section id="t4"><div id="ticket"></div></section>
+</main>
+<script>
+var TABS=["1 Predice","2 Carga","3 Curva","4 Caza el error","5 Ticket"];
+var nav=document.getElementById("nav");
+TABS.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){for(var k=0;k<5;k++){document.getElementById("t"+k).className=k==i?"on":"";nav.children[k].setAttribute("aria-selected",k==i)}window.scrollTo(0,0)}
+show(0);
+
+function quiz(id,title,items,score){
+var host=document.getElementById(id),done=0,pts=0;
+var h=document.createElement("p");h.className="sub";h.textContent=title;host.appendChild(h);
+var sc=document.createElement("div");sc.className="score";
+items.forEach(function(it){
+var c=document.createElement("div");c.className="card";
+var q=document.createElement("h2");q.textContent=it.q;c.appendChild(q);
+var fb=document.createElement("p");fb.className="fb";fb.textContent=it.e;
+var bs=[];it.o.forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;done++;if(j==it.a)pts++;
+bs.forEach(function(x,k){if(k==it.a)x.className="opt ok";else if(k==j)x.className="opt bad"});
+fb.className="fb show";if(score&&done==items.length)sc.textContent="Resultado: "+pts+" de "+items.length+(pts==items.length?". Bloque dominado.":". Repasa las explicaciones y vuelve a la pestaña 3.")};
+bs.push(b);c.appendChild(b)});
+c.appendChild(fb);host.appendChild(c)});
+if(score)host.appendChild(sc)}
+
+quiz("predice","Antes de ver la explicación, elige lo que te parezca más lógico. No puntúa: sirve para comparar después con lo que has aprendido.",[
+{q:"La radiación ioniza el gas entre dos electrodos cargados. ¿Qué pasa con la carga almacenada en los electrodos?",o:["Aumenta","Disminuye","No cambia"],a:1,e:"Disminuye. Los electrones y los iones positivos llegan a los electrodos y neutralizan parte de la carga contraria: Q’ = Q − n · e."},
+{q:"Si subo la tensión sin parar, ¿la señal crece siempre de forma uniforme?",o:["Sí, siempre crece igual","No, hay tramos planos y cambios de comportamiento","No cambia nunca"],a:1,e:"No. Hay seis regiones: recombinación, cámara (meseta), proporcional, proporcionalidad limitada, Geiger y descarga continua."},
+{q:"¿Por qué las paredes del detector deben ser lo más delgadas posible?",o:["Para que pese menos","Para no interferir con la radiación que llega","Para que el gas se enfríe"],a:1,e:"Una pared gruesa frenaría la radiación antes de llegar al gas, sobre todo las partículas poco penetrantes."}],false);
+
+function fN(n){return n<1e6?Math.round(n/1e3)+" mil":n<1e9?(n/1e6).toPrecision(2)+" millones":(n/1e9).toPrecision(2)+" mil millones"}
+function fL(L){return L<1?(L*1000).toPrecision(2)+" mL":L.toPrecision(2)+" L"}
+function calc(){var c=+document.getElementById("c").value*1e-12,v=+document.getElementById("v").value,n=Math.pow(10,+document.getElementById("n").value);
+var Q=c*v,ne=n*1.602e-19,dv=c>0?ne/c:0,r=Q>0?ne/Q:0;
+document.getElementById("nv").textContent=fN(n);
+document.getElementById("gone").style.width=Math.min(r*100,100)+"%";
+document.getElementById("q").textContent=(Q*1e9).toPrecision(3)+" nC";
+document.getElementById("dv").textContent=(dv*1e3).toPrecision(3)+" mV";
+document.getElementById("rel").textContent=(r*100).toPrecision(2)+" %";
+document.getElementById("pool").textContent=fL(50000*r);
+document.getElementById("cc").textContent=dv<1e-3?"Casi imperceptible: la pérdida es mínima frente a lo almacenado. Por eso la señal de la cámara es tan tenue y hay que amplificarla.":dv<0.5?"Sigue siendo muy pequeña frente a la tensión aplicada, por eso la cámara necesita amplificador.":"Con tantos pares la pérdida ya es notable, algo que solo ocurre con tasas de radiación muy altas."}
+["c","v","n"].forEach(function(i){document.getElementById(i).oninput=calc});calc();
+document.getElementById("sol2").onclick=function(){var p=document.getElementById("sr2");p.className="fb show";p.innerHTML="<b>Respuesta:</b> hace falta <b>amplificar la señal con electrónica</b> (preamplificador y amplificador), que convierte ese cambio mínimo de carga en un pulso o una corriente medible. Además, se diseña el detector con la menor capacidad posible, porque la caída de tensión es ΔV = carga perdida / C. Pruébalo: abre el desplegable, baja C a 1 pF y mira cómo la caída se multiplica por 10."};
+
+var P=[[0,.2],[15,1],[40,1.05],[60,3],[72,4],[90,4.2],[100,5.5]];
+function A(x){for(var i=1;i<P.length;i++)if(x<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return P[6][1]}
+function D(x){return x<60?1:x<72?1-(x-60)/12:0}
+var R=[
+{n:"1. Recombinación",u:0,m:15,w:0,t:"Campo débil: muchos pares se recombinan antes de llegar a los electrodos. La carga recogida es menor que la creada y crece con la tensión.",g:"No sirve para medir."},
+{n:"2. Cámara de ionización (saturación)",u:15,m:40,w:1,t:"Se recoge casi todo lo creado. Subir la tensión apenas cambia la señal. Alfa da más carga que beta porque ioniza más.",g:"Región más estable: dosimetría. Señal tenue, necesita amplificar."},
+{n:"3. Región proporcional",u:40,m:60,w:1,t:"Avalancha electrónica: la señal se multiplica por 10² a 10⁴ o más, pero sigue siendo proporcional a la energía. Se distingue alfa de beta.",g:"Contador proporcional: detecta radiaciones poco ionizantes y distingue tipo y energía."},
+{n:"4. Proporcionalidad limitada",u:60,m:72,w:0,t:"Las curvas se acercan y se pierde la proporcionalidad entre energía y pulso.",g:"No se usa."},
+{n:"5. Región Geiger-Müller",u:72,m:90,w:1,t:"Cada ionización inicial provoca una avalancha que se extiende a todo el gas. El pulso tiene siempre la misma altura, sea cual sea la energía.",g:"Solo cuenta (no es espectrómetro). Muy sensible y sencillo."},
+{n:"6. Descarga continua",u:90,m:101,w:0,t:"El campo es tan intenso que el gas se descarga incluso sin radiación. El dispositivo deja de funcionar como detector y puede dañarse.",g:"No se trabaja aquí."}];
+var sl=document.getElementById("sl"),gr=document.getElementById("gr");
+function fx(x){return 20+x*2.9}function fy(l){return 175-l*29}
+function draw(){var x=+sl.value,s='<rect x="20" y="10" width="290" height="165" fill="none" stroke="var(--line)"/>';
+R.forEach(function(r){if(r.w)s+='<rect x="'+fx(r.u)+'" y="10" width="'+(fx(Math.min(r.m,100))-fx(r.u))+'" height="165" fill="var(--accbg)" opacity=".7"/>'});
+function pl(f,col){var p="";for(var i=0;i<=100;i+=2)p+=fx(i)+","+fy(f(i))+" ";return '<polyline points="'+p+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>'}
+s+=pl(A,"var(--alfa)")+pl(function(i){return Math.max(A(i)-D(i),0)},"var(--beta)");
+s+='<line x1="'+fx(x)+'" y1="10" x2="'+fx(x)+'" y2="175" stroke="var(--ink)" stroke-width="2"/>';
+s+='<text x="165" y="187" font-size="10" fill="var(--mute)" text-anchor="middle">Tensión de polarización →</text>';
+gr.innerHTML=s;
+var r=R.filter(function(r){return x>=r.u&&x<r.m})[0];
+var a=A(x).toFixed(1),b=Math.max(A(x)-D(x),0).toFixed(1);
+document.getElementById("info").innerHTML='<h2 style="margin-top:0">'+r.n+'</h2><span class="tag'+(r.w?"":" no")+'">'+(r.w?"Zona de trabajo":"Zona que no se usa")+'</span><p>'+r.t+'</p><p><b>Uso:</b> '+r.g+'</p><p style="color:var(--mute)">Altura relativa del pulso (escala log): alfa '+a+', beta '+b+'.</p>'}
+sl.oninput=draw;draw();
+document.getElementById("pista").onclick=function(){var p=document.getElementById("pt");p.className="fb show";p.innerHTML="Las zonas de trabajo son la 2 (cámara de ionización), la 3 (proporcional) y la 5 (Geiger-Müller). La 1 no da señal útil, la 4 pierde la proporcionalidad y en la 6 el gas se descarga solo."};
+
+var E=[
+{t:"En la región de cámara de ionización, subir la tensión aumenta mucho la señal.",ok:false,e:"Error. Es la región de saturación: se recogen casi todos los pares y subir la tensión apenas cambia la señal."},
+{t:"En el contador Geiger-Müller la altura del pulso es proporcional a la energía de la radiación.",ok:false,e:"Error. El pulso es siempre igual, por eso el Geiger solo cuenta y no es espectrómetro."},
+{t:"En un contador proporcional, la avalancha multiplica la carga pero la señal sigue siendo proporcional a la energía inicial.",ok:true,e:"Correcto. Por eso se puede distinguir alfa de beta."},
+{t:"Las paredes del recipiente deben ser lo más gruesas posible para proteger el gas.",ok:false,e:"Error. Deben ser lo más delgadas posibles para no interferir con la radiación incidente."},
+{t:"A tensión muy baja, los pares se recombinan y la señal es muy pequeña y no sirve para medir.",ok:true,e:"Correcto. Hay algo de carga recogida, pero crece con la tensión y no es útil."},
+{t:"En la descarga continua el detector sigue midiendo bien, solo con algo más de ruido.",ok:false,e:"Error. Hay ionizaciones sin radiación incidente: deja de funcionar como detector."}];
+var eh=document.getElementById("err");eh.innerHTML='<p class="sub">Un resumen con errores escondidos. Marca cada frase como correcta o incorrecta.</p>';
+E.forEach(function(it){var c=document.createElement("div");c.className="card";c.innerHTML="<p style='margin-top:0'>"+it.t+"</p>";
+var r=document.createElement("div");r.className="row";var f=document.createElement("p");f.className="fb";f.textContent=it.e;
+[["Correcta",true],["Incorrecta",false]].forEach(function(o){var b=document.createElement("button");b.className="btn";b.textContent=o[0];
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;var hit=o[1]==it.ok;b.className="btn opt "+(hit?"ok":"bad");f.textContent=(hit?"Acertaste. ":"No era esa. ")+"La frase es "+(it.ok?"cierta":"falsa")+". "+it.e.replace(/^(Error|Correcto)\. /,"");f.className="fb show"};r.appendChild(b)});
+c.appendChild(r);c.appendChild(f);eh.appendChild(c)});
+
+quiz("ticket","Tres preguntas individuales para cerrar el bloque.",[
+{q:"¿Qué región se utiliza en dosimetría por su estabilidad?",o:["Recombinación","Cámara de ionización (saturación)","Descarga continua"],a:1,e:"En saturación se recogen prácticamente todos los pares y la señal no depende de pequeñas variaciones de tensión."},
+{q:"¿Qué detector no distingue la energía de la radiación y por qué?",o:["Cámara de ionización: la corriente es muy débil","Contador proporcional: la avalancha es pequeña","Geiger-Müller: el pulso es siempre igual"],a:2,e:"En el Geiger cada ionización inicial genera una descarga total del gas, con pulso de la misma amplitud sea cual sea la energía."},
+{q:"¿Por qué la señal de una cámara de ionización necesita amplificación?",o:["Porque la carga recogida es muy pequeña frente a la almacenada","Porque trabaja a tensión muy alta","Porque el gas se recombina por completo"],a:0,e:"Los pares formados aportan una carga minúscula (pC o menos), por lo que hay que amplificarla electrónicamente."}],true);
+</script>
+</body>
+</html>

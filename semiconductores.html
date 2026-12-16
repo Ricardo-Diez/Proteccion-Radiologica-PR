@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detectores de semiconductores: práctica del bloque</title>
+<meta name="claude:search" content="Práctica interactiva para alumnos de protección radiológica sobre detectores de semiconductores y la teoría de bandas. Incluye preguntas de predicción, un diagrama de bandas donde se mueve la banda prohibida y la energía de la radiación, una comparación entre conductor, semiconductor y aislante, un ejercicio de caza de errores y un ticket de salida.">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231e;--mute:#566a62;--line:#cfdad4;--acc:#0b7a68;--accbg:#d9efe9;--bad:#b3341f;--badbg:#f8e1dc;--ok:#1d6b3a;--okbg:#dcf0e2;--el:#c2580a;--band:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#9bb2a9;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#9bb2a9;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font:700 1.5rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--accbg);display:none}
+.fb.show{display:block}
+label{display:block;margin:10px 0 2px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.reg{border-left:6px solid var(--acc);padding-left:10px}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:8px}.row button{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px;border-radius:8px;font:inherit;cursor:pointer}
+.score{font-weight:700;font-size:1.1rem;margin-top:8px}
+.bar{height:26px;border-radius:6px;background:var(--line);display:flex;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%}
+.note{color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Detectores de semiconductores</h1>
+<p class="sub">Práctica del bloque. Haz las pestañas en orden: primero predice, luego explora y al final comprueba lo que has aprendido.</p>
+<nav role="tablist" id="nav"></nav>
+
+<section id="t0"><div id="predice"></div></section>
+
+<section id="t1">
+<div class="card"><h2>El diagrama de bandas</h2>
+<p>Elige un material o mueve los deslizadores. La radiación cede energía a un electrón: ¿consigue llegar a la banda de conducción?</p>
+<div class="row"><button class="btn" data-g="0">Conductor</button><button class="btn" data-g="1.1">Semiconductor</button><button class="btn" data-g="6">Aislante</button></div>
+<label for="g">Banda prohibida: <span id="gv"></span> eV</label><input id="g" type="range" min="0" max="9" step="0.1" value="1.1">
+<label for="e">Energía cedida por la radiación: <span id="ev"></span> eV</label><input id="e" type="range" min="0" max="10" step="0.1" value="2">
+<svg viewBox="0 0 320 210" id="bd" role="img" aria-label="Diagrama de bandas de energía"></svg>
+<p class="note">Los valores en eV son orientativos, para ver la idea. Lo importante es comparar la energía cedida con el ancho de la banda prohibida.</p></div>
+<div class="card reg" id="info" aria-live="polite"></div>
+<div class="card"><h2>Reto</h2><p>Pon la energía en 2 eV y prueba los tres materiales. ¿En cuál no salta ningún electrón? ¿En cuál había electrones libres incluso antes de irradiar? ¿En cuál solo hay señal gracias a la radiación? Piénsalo y comprueba tu respuesta.</p>
+<button class="btn" id="sol">Ver respuesta</button><p id="sr" class="fb"></p></div>
+</section>
+
+<section id="t2">
+<div class="card"><h2>¿Señal o ruido?</h2>
+<p>Un detector tiene que distinguir los electrones que crea la radiación de los que ya circulan por el material. Mueve el deslizador y compara.</p>
+<label for="n">Portadores creados por la radiación: <span id="nv"></span></label><input id="n" type="range" min="2" max="8" step="0.1" value="6">
+<div id="cmp"></div>
+<p class="note">Datos ilustrativos, no medidos. Verde: señal de la radiación. Gris: corriente de fondo que ya hay sin radiación.</p></div>
+</section>
+
+<section id="t3"><div id="err"></div></section>
+<section id="t4"><div id="ticket"></div></section>
+</main>
+<script>
+var TABS=["1 Predice","2 Bandas","3 Señal o ruido","4 Caza el error","5 Ticket"];
+var nav=document.getElementById("nav");
+TABS.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){for(var k=0;k<5;k++){document.getElementById("t"+k).className=k==i?"on":"";nav.children[k].setAttribute("aria-selected",k==i)}window.scrollTo(0,0)}
+show(0);
+
+function quiz(id,title,items,score){
+var host=document.getElementById(id),done=0,pts=0;
+var h=document.createElement("p");h.className="sub";h.textContent=title;host.appendChild(h);
+var sc=document.createElement("div");sc.className="score";
+items.forEach(function(it){
+var c=document.createElement("div");c.className="card";
+var q=document.createElement("h2");q.textContent=it.q;c.appendChild(q);
+var fb=document.createElement("p");fb.className="fb";fb.textContent=it.e;
+var bs=[];it.o.forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;done++;if(j==it.a)pts++;
+bs.forEach(function(x,k){if(k==it.a)x.className="opt ok";else if(k==j)x.className="opt bad"});
+fb.className="fb show";if(score&&done==items.length)sc.textContent="Resultado: "+pts+" de "+items.length+(pts==items.length?". Bloque dominado.":". Repasa las explicaciones y vuelve a la pestaña 2.")};
+bs.push(b);c.appendChild(b)});
+c.appendChild(fb);host.appendChild(c)});
+if(score)host.appendChild(sc)}
+
+quiz("predice","Antes de ver la explicación, elige lo que te parezca más lógico. No puntúa: sirve para comparar después con lo que has aprendido.",[
+{q:"Para detectar radiación hace falta un material que reaccione a ella. ¿Cuál crees que serviría mejor?",o:["Uno por el que ya circulan muchos electrones libres","Uno que no deja pasar ningún electrón en ninguna circunstancia","Uno que casi no conduce, pero que conduce cuando recibe un estímulo"],a:2,e:"El tercero. Es el semiconductor: en reposo se comporta como aislante, pero la radiación puede hacer que sus electrones pasen a la banda de conducción."},
+{q:"En un sólido cristalino, ¿cómo se llama el hueco de energías que separa la banda de valencia de la banda de conducción?",o:["Banda prohibida","Banda de recombinación","Banda de saturación"],a:0,e:"Banda prohibida. Es el rango de energías que los electrones no pueden tener, y que deben superar para conducir."},
+{q:"¿Qué pasaría si intentáramos usar un conductor como detector?",o:["Sería muy sensible porque conduce muy bien","Ya circula una corriente enorme sin radiación y la señal se perdería","No funcionaría porque no hay electrones"],a:1,e:"Ya hay miles de millones de electrones libres. La radiación crea unos pocos más, que se pierden en esa corriente de fondo, como un susurro en medio de una multitud gritando."}],false);
+
+var gs=document.getElementById("g"),es=document.getElementById("e"),bd=document.getElementById("bd");
+function typ(g){return g<0.2?0:g<=3.5?1:2}
+function bands(){var g=+gs.value,e=+es.value,t=typ(g);
+document.getElementById("gv").textContent=g.toFixed(1);document.getElementById("ev").textContent=e.toFixed(1);
+var yv=150,yc=150-g*10-50,s='';
+s+='<rect x="20" y="'+yc+'" width="280" height="50" fill="var(--band)" opacity=".25" stroke="var(--band)"/>';
+s+='<rect x="20" y="'+yv+'" width="280" height="55" fill="var(--band)" opacity=".25" stroke="var(--band)"/>';
+s+='<text x="26" y="'+(yc+14)+'" font-size="11" fill="var(--ink)">Banda de conducción</text><text x="26" y="'+(yv+16)+'" font-size="11" fill="var(--ink)">Banda de valencia</text>';
+if(g>0.2)s+='<text x="160" y="'+(150-g*5+4)+'" font-size="11" fill="var(--mute)" text-anchor="middle">banda prohibida</text>';
+var jump=e>=g&&g>=0.2;
+for(var i=0;i<8;i++){var x=50+i*32;
+if(t==0)s+='<circle cx="'+x+'" cy="'+(yc+32)+'" r="6" fill="var(--el)"/>';
+else if(jump&&i==3){s+='<circle cx="'+x+'" cy="'+(yv+34)+'" r="6" fill="none" stroke="var(--el)" stroke-width="2" stroke-dasharray="3 2"/><circle cx="'+x+'" cy="'+(yc+32)+'" r="6" fill="var(--el)"/><line x1="'+x+'" y1="'+(yv+26)+'" x2="'+x+'" y2="'+(yc+42)+'" stroke="var(--el)" stroke-width="2"/>'}
+else s+='<circle cx="'+x+'" cy="'+(yv+34)+'" r="6" fill="var(--el)"/>'}
+bd.innerHTML=s;
+var m;
+if(t==0)m="<h2 style='margin-top:0'>Conductor</h2><p>No hay banda prohibida que superar: los electrones ya están libres en la banda de conducción aunque no haya radiación. Daría una corriente de fondo enorme y la radiación se perdería en ella. <b>No sirve como detector.</b></p>";
+else if(t==1)m="<h2 style='margin-top:0'>Semiconductor</h2>"+(jump?"<p>La radiación cede energía suficiente: un electrón cruza la banda prohibida y llega a la banda de conducción, y deja un hueco. Esto solo ocurre por el estímulo externo. <b>Hay señal: sirve como detector.</b></p>":"<p>En reposo se comporta como un aislante. Con esta energía todavía no se cruza la banda prohibida. Sube la energía cedida para ver el salto.</p>");
+else m="<h2 style='margin-top:0'>Aislante</h2>"+(jump?"<p>Solo con una energía muy alta salta un electrón. La banda prohibida es tan ancha que en la práctica resulta infranqueable. <b>No sirve como detector.</b></p>":"<p>La banda prohibida es muy ancha e infranqueable: el electrón no llega a la banda de conducción. <b>No hay señal.</b></p>");
+document.getElementById("info").innerHTML=m}
+gs.oninput=es.oninput=bands;
+document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){gs.value=b.dataset.g;bands()}});bands();
+document.getElementById("sol").onclick=function(){var p=document.getElementById("sr");p.className="fb show";p.innerHTML="<b>Respuesta:</b> con 2 eV, en el <b>aislante</b> no salta ningún electrón (banda prohibida muy ancha). En el <b>conductor</b> ya había electrones libres sin radiación. En el <b>semiconductor</b> los electrones solo pasan a la banda de conducción si hay estímulo externo: por eso la señal se debe a la radiación y es un buen detector."};
+
+var nS=document.getElementById("n");
+function fN(n){return n<1e3?Math.round(n):n<1e6?Math.round(n/1e3)+" mil":n<1e9?(n/1e6).toPrecision(2)+" millones":(n/1e9).toPrecision(2)+" mil millones"}
+function cmp(){var n=Math.pow(10,+nS.value);document.getElementById("nv").textContent=fN(n);
+var rows=[["Conductor",1e9],["Semiconductor",1e3],["Aislante",0]],h="";
+rows.forEach(function(r,i){var share=i==2?0:n/(n+r[1]),p=(share*100),v;
+if(i==2)v="No hay portadores libres ni se crean en la práctica: sin señal.";
+else v=share>0.9?"La señal se distingue claramente.":share<0.01?"La señal se pierde en la corriente de fondo.":"Señal difícil de separar del fondo.";
+h+="<div style='margin:12px 0'><b>"+r[0]+"</b><div class='bar'><i style='width:"+(i==2?0:Math.max(p,1.5))+"%;background:var(--ok)'></i></div><span class='note'>Señal: "+(i==2?"0":p<0.1?"menos del 0,1":p.toFixed(1))+" % del total. </span>"+v+"</div>"});
+document.getElementById("cmp").innerHTML=h}
+nS.oninput=cmp;cmp();
+
+var E=[
+{t:"En un conductor la banda prohibida es muy ancha.",ok:false,e:"En un conductor no hay banda prohibida que superar (la banda de conducción está parcialmente ocupada o se solapa con la de valencia)."},
+{t:"En condiciones normales, un semiconductor se comporta como un aislante.",ok:true,e:"Sin estímulo externo no hay transferencia de electrones entre bandas."},
+{t:"En un aislante, la radiación hace pasar con facilidad los electrones a la banda de conducción.",ok:false,e:"Su banda prohibida es muy ancha e infranqueable, así que no hay paso de electrones."},
+{t:"El conductor sería el mejor detector, porque tiene más electrones libres que medir.",ok:false,e:"Esos electrones libres producen una corriente de fondo enorme que tapa la señal de la radiación."},
+{t:"El semiconductor es buen detector porque su banda prohibida es estrecha y la radiación permite pasar electrones a la banda de conducción.",ok:true,e:"Solo hay transferencia electrónica entre bandas cuando aparece un estímulo externo."},
+{t:"Al unirse los átomos en un cristal, sus niveles de energía se distorsionan y forman bandas.",ok:true,e:"Así se forman la banda de valencia y la de conducción, separadas por la banda prohibida."}];
+var eh=document.getElementById("err");eh.innerHTML='<p class="sub">Un resumen con errores escondidos. Marca cada frase como correcta o incorrecta.</p>';
+E.forEach(function(it){var c=document.createElement("div");c.className="card";c.innerHTML="<p style='margin-top:0'>"+it.t+"</p>";
+var r=document.createElement("div");r.className="row";var f=document.createElement("p");f.className="fb";
+[["Correcta",true],["Incorrecta",false]].forEach(function(o){var b=document.createElement("button");b.className="btn";b.textContent=o[0];
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;var hit=o[1]==it.ok;b.className="btn opt "+(hit?"ok":"bad");f.textContent=(hit?"Acertaste. ":"No era esa. ")+"La frase es "+(it.ok?"cierta":"falsa")+". "+it.e;f.className="fb show"};r.appendChild(b)});
+c.appendChild(r);c.appendChild(f);eh.appendChild(c)});
+
+quiz("ticket","Tres preguntas individuales para cerrar el bloque.",[
+{q:"¿Por qué un semiconductor es un buen detector de radiación?",o:["Porque ya tiene muchos electrones libres","Porque solo hay transferencia entre bandas cuando aparece un estímulo externo","Porque su banda prohibida es muy ancha"],a:1,e:"En reposo se comporta como aislante, pero su banda prohibida estrecha permite que la radiación mueva electrones a la banda de conducción."},
+{q:"¿Por qué un aislante no sirve como detector?",o:["Porque su banda prohibida es muy ancha e infranqueable","Porque tiene demasiados electrones libres","Porque no tiene banda de valencia"],a:0,e:"Los electrones no consiguen pasar a la banda de conducción, así que no se obtiene señal."},
+{q:"¿Qué ocurriría con un conductor usado como detector?",o:["Detectaría mejor porque conduce más","La corriente de fondo sería enorme y taparía la señal","No conduciría nada"],a:1,e:"Los electrones libres circulan sin radiación; la que se añade por la radiación se pierde entre ellos."}],true);
+</script>
+</body>
+</html>
