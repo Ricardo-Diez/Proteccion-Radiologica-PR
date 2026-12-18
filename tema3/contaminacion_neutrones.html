@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contaminación, aire y neutrones: práctica del bloque</title>
+<meta name="claude:search" content="Práctica interactiva para alumnos de protección radiológica sobre monitores de contaminación superficial y detección de neutrones. Incluye clasificar contaminación removible y fija, elegir la sonda adecuada, una comparación de materiales moderadores de neutrones, caza de errores y ticket de salida.">
+<style>:root{--bg:#f3f6f4;--card:#fff;--ink:#14231e;--mute:#4c6058;--line:#c3d1ca;--acc:#0b7a68;--accbg:#d9efe9;--bad:#b3341f;--badbg:#f8e1dc;--ok:#1d6b3a;--okbg:#dcf0e2;--el:#c2580a;--band:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#a5bbb2;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#a5bbb2;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 40px}
+h1{font:700 2rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.card h2{font-size:1.25rem;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--accbg);display:none}
+.fb.show{display:block}
+label{display:block;margin:12px 0 2px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:150px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px;border-radius:8px;font:inherit;cursor:pointer}
+.score{font-weight:700;font-size:1.25rem;margin-top:8px}
+.note{color:var(--mute);font-size:.9rem}
+.bar{height:22px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--accbg)}
+</style></head><body><main>
+<h1>Monitores de contaminación y neutrones</h1>
+<p class="sub">Práctica del bloque. Se hace en orden: predecir, explorar y comprobar.</p>
+<nav role="tablist" id="nav"></nav>
+<section id="t0"><div id="predice"></div></section>
+<section id="t1"><div id="k1"></div><div id="k2"></div></section>
+<section id="t2"><div class="card"><h2>¿Por qué los neutrones necesitan moderadores?</h2>
+<p>El neutrón cede más energía cuanto más se parece en masa al núcleo con el que choca. Elige el material y compara.</p>
+<div class="row" id="mat"></div><div id="mo" style="margin-top:12px"></div>
+<p class="note">Valores de orden de magnitud: máxima energía cedida en un choque frontal y número medio de choques para pasar de 1 MeV a energía térmica (0,025 eV).</p></div>
+<div class="card"><h2>Reto</h2><p>Compara el hidrógeno con el plomo. ¿Por qué los monitores de neutrones se rodean de materiales hidrogenados y acaban siendo voluminosos?</p><button class="btn" id="s1">Ver respuesta</button><p id="r1" class="fb"></p></div></section>
+<section id="t3"><div id="err"></div></section>
+<section id="t4"><div id="ticket"></div></section>
+</main><script>
+var TABS=["1 Predice", "2 Contaminación y sondas", "3 Neutrones", "4 Caza el error", "5 Ticket"],D={"pre": [{"q": "¿Qué es la contaminación superficial removible?", "o": ["La que se elimina con procesos sencillos como frotar", "La que no se puede eliminar", "La que está en el aire"], "a": 0, "e": "Si hace falta recurrir a métodos más drásticos, se trata de contaminación fija."}, {"q": "¿Por qué son difíciles de detectar los neutrones?", "o": ["Porque no tienen carga eléctrica y no ionizan directamente", "Porque son muy lentos", "Porque son muy pequeños"], "a": 0, "e": "Atraviesan centímetros de materia sin interaccionar y son imperceptibles a los detectores habituales."}, {"q": "¿Con qué núcleo transfiere más energía un neutrón en un choque?", "o": ["Con uno de masa parecida, como el hidrógeno", "Con uno muy pesado, como el plomo", "Es igual"], "a": 0, "e": "La transferencia es máxima cuando las masas son parecidas: el núcleo de H se convierte en un protón de retroceso."}], "err": [{"t": "La contaminación removible se elimina con procedimientos sencillos como frotar.", "ok": true, "e": "Si no basta, se llama contaminación fija."}, {"t": "Los contadores proporcionales pueden diferenciar alfa y beta modificando la tensión aplicada.", "ok": true, "e": "A la tensión más baja se cuenta la alfa."}, {"t": "Los detectores Geiger-Müller son los más recomendables para contaminación por emisores alfa.", "ok": false, "e": "Son poco recomendables, porque sus ventanas de entrada son muy gruesas."}, {"t": "Los monitores de contaminación pueden dar resultados en cps, cpm o Bq/cm².", "ok": true, "e": "Antes de usarlos hay que elegir el factor de calibración adecuado al radionúclido."}, {"t": "Los neutrones ionizan directamente la materia, por lo que son fáciles de detectar.", "ok": false, "e": "No tienen carga eléctrica y no ionizan directamente. Se detectan con neutrones térmicos y detectores de ionización o centelleo."}, {"t": "Los moderadores son materiales hidrogenados porque el neutrón cede la máxima energía al chocar con un núcleo de hidrógeno.", "ok": true, "e": "El núcleo se transforma en un protón de retroceso."}], "tic": [{"q": "¿Qué detector es idóneo para medir contaminación superficial por emisores gamma?", "o": ["NaI(Tl) de bajo espesor", "Geiger con ventana gruesa", "Placa de silicio"], "a": 0, "e": "Tiene alta sensibilidad y buena eficiencia en todo el rango de energía."}, {"q": "¿Qué ventaja y qué inconveniente tiene un Geiger-Müller como sonda de contaminación?", "o": ["Es robusto, pero no distingue el tipo de radiación", "Distingue alfa y beta, pero es frágil", "Es espectrómetro, pero muy lento"], "a": 0, "e": "Es robusto y poco dependiente de la tensión, pero no distingue tipos de radiación."}, {"q": "¿Para qué se rodean los detectores de neutrones de materiales hidrogenados?", "o": ["Para frenar a los neutrones energéticos mediante protones de retroceso", "Para aumentar su carga eléctrica", "Para protegerlos de la luz"], "a": 0, "e": "Son los moderadores, que reducen la velocidad de los neutrones más energéticos."}]};
+var nav=document.getElementById("nav");
+TABS.forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){for(var k=0;k<5;k++){document.getElementById("t"+k).className=k==i?"on":"";nav.children[k].setAttribute("aria-selected",k==i)}window.scrollTo(0,0)}
+show(0);
+function quiz(id,title,items,score){
+var host=document.getElementById(id),done=0,pts=0;
+var h=document.createElement("p");h.className="sub";h.textContent=title;host.appendChild(h);
+var sc=document.createElement("div");sc.className="score";
+items.forEach(function(it){
+var c=document.createElement("div");c.className="card";
+var q=document.createElement("h2");q.textContent=it.q;c.appendChild(q);
+var fb=document.createElement("p");fb.className="fb";fb.textContent=it.e;
+var bs=[];it.o.forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;done++;if(j==it.a)pts++;
+bs.forEach(function(x,k){if(k==it.a)x.className="opt ok";else if(k==j)x.className="opt bad"});
+fb.className="fb show";if(score&&done==items.length)sc.textContent="Resultado: "+pts+" de "+items.length+(pts==items.length?". Bloque dominado.":". Repasad las explicaciones y volved a la pestaña 2.")};
+bs.push(b);c.appendChild(b)});
+c.appendChild(fb);host.appendChild(c)});
+if(score)host.appendChild(sc)}
+quiz("predice","Antes de ver la explicación, votad a mano alzada. No puntúa: sirve para comparar después con lo que habéis aprendido.",D.pre,false);
+quiz("ticket","Tres preguntas para cerrar el bloque.",D.tic,true);
+var eh=document.getElementById("err");eh.innerHTML='<p class="sub">Un resumen con errores escondidos. Marcad cada frase como correcta o incorrecta.</p>';
+D.err.forEach(function(it){var c=document.createElement("div");c.className="card";c.innerHTML="<p style='margin-top:0'>"+it.t+"</p>";
+var r=document.createElement("div");r.className="row";var f=document.createElement("p");f.className="fb";
+[["Correcta",true],["Incorrecta",false]].forEach(function(o){var b=document.createElement("button");b.className="btn";b.textContent=o[0];
+b.onclick=function(){if(c.dataset.d)return;c.dataset.d=1;var hit=o[1]==it.ok;b.className="btn opt "+(hit?"ok":"bad");f.textContent=(hit?"Acertaste. ":"No era esa. ")+"La frase es "+(it.ok?"cierta":"falsa")+". "+it.e;f.className="fb show"};r.appendChild(b)});
+c.appendChild(r);c.appendChild(f);eh.appendChild(c)});
+function sci(n){if(n<1e4)return Math.round(n);var e=Math.floor(Math.log10(n));return (n/Math.pow(10,e)).toFixed(1)+" × 10<sup>"+e+"</sup>"}
+
+function classify(id,title,cats,items){var host=document.getElementById(id),c=document.createElement("div");c.className="card";c.innerHTML="<h2>"+title+"</h2><p class='note'>Votad primero y después pulsad la categoría.</p>";
+items.forEach(function(it){var d=document.createElement("div");d.style.cssText="margin:12px 0;padding-top:8px;border-top:1px solid var(--line)";d.innerHTML="<p style='margin:0 0 6px'>"+it[0]+"</p>";var r=document.createElement("div");r.className="row";var f=document.createElement("p");f.className="fb";
+cats.forEach(function(k,j){var b=document.createElement("button");b.className="btn";b.textContent=k;b.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;var hit=j==it[1];b.className="btn opt "+(hit?"ok":"bad");f.textContent=(hit?"Acertaste. ":"No era esa: corresponde a «"+cats[it[1]]+"». ")+it[2];f.className="fb show"};r.appendChild(b)});
+d.appendChild(r);d.appendChild(f);c.appendChild(d)});host.appendChild(c)}
+function reveal(id,title,items){var host=document.getElementById(id),c=document.createElement("div");c.className="card";c.innerHTML="<h2>"+title+"</h2><p class='note'>Votad primero y después pulsad.</p>";var o=document.createElement("div");o.className="fb";o.setAttribute("aria-live","polite");
+items.forEach(function(it){var b=document.createElement("button");b.className="opt";b.textContent=it[0];b.onclick=function(){o.className="fb show";o.innerHTML="<b>"+it[1]+".</b> "+it[2]};c.appendChild(b)});c.appendChild(o);host.appendChild(c)}
+
+classify("k1","¿Contaminación removible o fija?",["Removible","Fija"],[
+["Se elimina con un procedimiento sencillo, como frotar",0,"La contaminación removible se elimina así."],
+["Hace falta recurrir a métodos más drásticos",1,"Si frotar no basta, es contaminación fija."],
+["Se puede recoger con un frotis para analizarlo en el laboratorio",0,"El frotis recoge la contaminación removible."]]);
+reveal("k2","¿Qué sonda elegirías para medir contaminación superficial?",[
+["Emisores alfa, con buena eficiencia y capacidad espectrométrica","Placa de silicio (semiconductor)","De 100 a 300 µm. Con filtro colimador mide solo alfa cercanas a la normal."],
+["Emisores beta, con un detector que diferencie alfa y beta según la tensión","Contador proporcional","Para la tensión más baja se cuenta la alfa y para la más alta la beta. Suelen ser planos."],
+["Un detector robusto, poco dependiente de la tensión, aunque no distingue el tipo de radiación","Geiger-Müller","Son poco recomendables para alfa por sus ventanas de entrada gruesas."],
+["Beta con un detector robusto que no necesite recargas de gas","Plástico de centelleo","Es menos sensible que los proporcionales pero más robusto."],
+["Emisores gamma, con alta eficiencia en todo el rango de energía","NaI(Tl) de bajo espesor","Es el idóneo para contaminación por emisores gamma."]]);
+var MT=[["Hidrógeno",1],["Helio",4],["Carbono",12],["Hierro",56],["Plomo",208]],mo=document.getElementById("mo"),mb=[];
+function mod(i){var A=MT[i][1],mx=4*A/Math.pow(1+A,2)*100,xi=A==1?1:1+Math.pow(A-1,2)/(2*A)*Math.log((A-1)/(A+1)),col=Math.log(1e6/0.025)/xi;
+mb.forEach(function(b,k){b.className=k==i?"btn opt ok":"btn"});
+mo.innerHTML="<b>"+MT[i][0]+" (A = "+A+")</b><br>Energía máxima cedida por choque: <b>"+mx.toFixed(mx<10?1:0)+" %</b><div class='bar'><i style='width:"+mx+"%;background:var(--el)'></i></div>Choques para llegar a energía térmica: <b>unos "+Math.round(col)+"</b>"}
+MT.forEach(function(m,i){var b=document.createElement("button");b.className="btn";b.textContent=m[0];b.onclick=function(){mod(i)};mb.push(b);document.getElementById("mat").appendChild(b)});mod(0);
+document.getElementById("s1").onclick=function(){var p=document.getElementById("r1");p.className="fb show";p.innerHTML="<b>Respuesta:</b> en un choque con hidrógeno el neutrón puede ceder casi toda su energía (el núcleo se convierte en un protón de retroceso) y bastan unas decenas de choques. Con plomo cede muy poco y harían falta miles. Por eso se rodean de hasta 10 cm de materiales hidrogenados, y los monitores de neutrones resultan cilindros voluminosos y pesados."};
+</script></body></html>
