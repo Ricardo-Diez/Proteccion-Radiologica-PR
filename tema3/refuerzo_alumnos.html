@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Incidente en el servicio: refuerzo final del Tema 3</title>
+<meta name="claude:search" content="Versión para alumnos de la actividad de refuerzo final del Tema 3 de protección radiológica. Muestra el caso por fases con sus preguntas y la ronda de detective de detectores, sin soluciones. Las respuestas las revela el profesor.">
+<style>:root{--bg:#f3f6f4;--card:#fff;--ink:#14231e;--mute:#4c6058;--line:#c3d1ca;--acc:#0b7a68;--accbg:#d9efe9;--bad:#b3341f;--badbg:#f8e1dc;--ok:#1d6b3a;--okbg:#dcf0e2;--el:#c2580a;--band:#1f5fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#a5bbb2;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17262f;--ink:#e6f0ec;--mute:#a5bbb2;--line:#2c433c;--acc:#4fd1b5;--accbg:#143a33;--bad:#ff8f7a;--badbg:#3d1d17;--ok:#7fdca0;--okbg:#17361f;--el:#ff9d52;--band:#6fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px 18px 40px}
+h1{font:700 2rem/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.card h2{font-size:1.25rem;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--accbg);display:none}
+.fb.show{display:block}
+label{display:block;margin:12px 0 2px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:150px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px;border-radius:8px;font:inherit;cursor:pointer}
+.score{font-weight:700;font-size:1.25rem;margin-top:8px}
+.note{color:var(--mute);font-size:.9rem}
+.bar{height:22px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--accbg)}
+ #hd{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}#hd nav{position:static}.sel{background:var(--accbg)!important;border-color:var(--acc)!important;font-weight:700}</style></head><body><main>
+<h1>Incidente en el servicio</h1>
+<div id="hd"><nav role="tablist" id="nav"></nav></div><div id="ph"></div>
+</main><script>
+var P=[{"t": "1 La alarma", "s": "Son las ocho y diez. Suena la alarma del monitor de área de la sala caliente. La lectura es alta y fluctúa, y el equipo portátil marca bastante más que el fijo. Todavía nadie sabe qué ha pasado.", "q": [{"q": "Para ver en qué momento se produjo el pico, ¿qué modo miras?", "o": ["Instantáneo", "Integrado", "Ninguno"]}, {"q": "Para conocer la dosis total acumulada durante toda la preparación, ¿qué usas?", "o": ["Modo instantáneo", "Modo integrado", "El tiempo muerto"]}, {"q": "El monitor es un Geiger y marca menos de lo que cabría esperar con tanta actividad. ¿Qué sospechas?", "o": ["Efecto del tiempo muerto a tasas muy altas", "Que el detector es más preciso", "Que la resolución en energía es buena"]}, {"q": "¿Qué magnitud operacional mide un monitor de área?", "o": ["Equivalente de dosis personal", "Equivalente de dosis ambiental", "Dosis efectiva comprometida"]}]}, {"t": "2 El derrame", "s": "Al entrar, se encuentra un vial roto y su contenido esparcido por el suelo. Era un emisor gamma. Se acordona la zona.", "q": [{"q": "El derrame es de un emisor gamma. ¿Qué sonda tiene alta eficiencia en todo el rango de energía?", "o": ["NaI(Tl) de bajo espesor", "Geiger con ventana gruesa", "Placa de silicio"]}, {"q": "Para saber si la contaminación es removible, ¿qué indicio buscas?", "o": ["Que se elimina con procedimientos sencillos, como frotar", "Que está en el aire", "Que no emite radiación"]}, {"q": "Supón que el vial hubiera contenido un emisor alfa. ¿Por qué no usarías un Geiger?", "o": ["Sus ventanas de entrada son muy gruesas", "Es demasiado sensible", "No tiene tiempo muerto"]}, {"q": "Si acercas la sonda a la mancha, ¿qué eficiencia mejora?", "o": ["La extrínseca", "La intrínseca", "Ninguna"]}]}, {"t": "3 La dosis", "s": "El TSID entró a recoger el vial. Llevaba un dosímetro de termoluminiscencia a la altura del tórax, bajo el delantal plomado. Hay que saber cuánta dosis ha recibido y si respeta los límites.", "q": [{"q": "Llevaba un TLD. ¿Qué tipo de dosímetro es?", "o": ["Pasivo, sin alimentación eléctrica", "Activo, con baterías", "Operacional con alarma"]}, {"q": "Si usaba delantal plomado, ¿dónde debía llevarlo?", "o": ["Sobre el delantal", "A la altura del tórax, debajo del delantal", "En la muñeca"]}, {"q": "La lectura Hp(10), ¿con qué límite se compara?", "o": ["Con el de la piel", "Con el de la exposición global", "Con el del cristalino"]}, {"q": "10 mSv de dosis equivalente solo en la tiroides o solo en los pulmones: ¿cuál da más dosis efectiva?", "o": ["Tiroides (W_T 0,04)", "Pulmones (W_T 0,12)", "Es igual"]}]}, {"t": "4 Cerrar el caso", "s": "La zona está limpia, pero falta dejarlo todo registrado. Durante la limpieza, el dosímetro del TSID se desprendió y cayó al derrame. Para cerrar, dos preguntas de repaso sobre magnitudes.", "q": [{"q": "¿Qué debe constar en el historial dosimétrico?", "o": ["La dosis profunda acumulada en cinco años consecutivos", "Los nombres de los pacientes", "La temperatura de la sala"]}, {"q": "El dosímetro del TSID cayó al derrame y cree que pudo recibir una irradiación accidental. ¿Qué debe hacer?", "o": ["Avisar a los responsables", "Esperar a la siguiente lectura", "Nada"]}, {"q": "En un equipo de rayos X, al alejarse del foco baja el KASE. ¿Qué magnitud permanece constante?", "o": ["El producto dosis-área (PDA)", "La DSE", "El kerma en aire"]}, {"q": "Con 5 mGy de fotones o 5 mGy de alfa, ¿cuál da mayor dosis equivalente?", "o": ["Fotones (W_R 1)", "Alfa (W_R 20)", "Son iguales"]}]}],DET={"t": "5 Detective", "cats": ["Gaseosa", "Semiconductor", "Centelleo", "TL o película"], "items": [["Dosimetría por termoluminiscencia: se lee calentando el material"], ["Cámara en la región de saturación, estable para dosimetría"], ["Cristal de NaI(Tl) con fotomultiplicador"], ["Pulso de la misma altura sea cual sea la energía"], ["Se ennegrece en proporción a la exposición"], ["Plástico barato y resistente a golpes"], ["Genera pares electrón-hueco y permite monitores muy pequeños"]]},secs=[],nav=document.getElementById("nav"),ph=document.getElementById("ph");
+function L(j){return String.fromCharCode(97+j)}
+function card(parent,html){var c=document.createElement("div");c.className="card";c.innerHTML=html;parent.appendChild(c);return c}
+function show(i){secs.forEach(function(s,k){s.style.display=k==i?"block":"none"});for(var k=0;k<secs.length;k++)nav.children[k].setAttribute("aria-selected",k==i);window.scrollTo(0,0)}
+function pick(group,b,cls){group.forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}
+P.forEach(function(p,pi){var s=document.createElement("div");card(s,"<h2>"+p.t.slice(2)+"</h2><p>"+p.s+"</p>");
+p.q.forEach(function(it,k){var c=card(s,"<h2>"+(pi+1)+"."+(k+1)+" "+it.q+"</h2>"),bs=[];it.o.forEach(function(o,j){var b=document.createElement("button");b.className="opt";b.textContent=L(j)+") "+o;b.onclick=function(){pick(bs,b)};bs.push(b);c.appendChild(b)})});secs.push(s);ph.appendChild(s)});
+var ds=document.createElement("div"),dc=card(ds,"<h2>Detective de detectores</h2><p class='note'>¿Qué tipo de detector es cada uno?</p>");
+DET.items.forEach(function(it,n){var d=document.createElement("div");d.style.cssText="margin:12px 0;padding-top:8px;border-top:1px solid var(--line)";d.innerHTML="<p style='margin:0 0 6px'><b>5."+(n+1)+"</b> "+it[0]+"</p>";var r=document.createElement("div"),bs=[];r.className="row";
+DET.cats.forEach(function(k,j){var b=document.createElement("button");b.className="btn";b.textContent=L(j)+") "+k;b.onclick=function(){pick(bs,b)};bs.push(b);r.appendChild(b)});d.appendChild(r);dc.appendChild(d)});
+secs.push(ds);ph.appendChild(ds);
+P.concat([DET]).forEach(function(p,i){var b=document.createElement("button");b.textContent=p.t;b.setAttribute("role","tab");b.onclick=function(){show(i)};nav.appendChild(b)});
+show(0);
+</script></body></html>
